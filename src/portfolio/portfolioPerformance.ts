@@ -22,7 +22,7 @@ export function calculatePortfolioPerformance( initialInvestment: number, curren
                 case percentageChange >= 0.001:
                     return "Modest gain. Your portfolio is growing slowly";
                 case percentageChange <= -10:
-                    return "Significang loss. Review your portfolio strategy";
+                    return "Significant loss. Review your portfolio strategy";
                 default:
                     return "Minor loss, stay calm and review your options.";
             }
