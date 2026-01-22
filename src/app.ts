@@ -1,4 +1,5 @@
 import express, { Application, Request, Response } from "express";
+import healthRouter from "./routes/health";
 
 const app: Application = express();
 
@@ -8,13 +9,10 @@ app.get("/", (req: Request, res: Response): void => {
     res.status(200).json({ message: "Hello World" });
 });
 
-app.get("/api/v1/health", (req, res) => {
-    res.json({
-        status: "OK",
-        uptime: process.uptime(),
-        timestamp: new Date().toISOString(),
-        version: "1.0.0",
-    });
+app.use("/api/v1/health", healthRouter);
+
+app.get("/api/v1/portfolio/performance", (req, res) => {
+    
 });
 
 export default app;
