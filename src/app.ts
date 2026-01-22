@@ -1,18 +1,28 @@
-import express, { Application, Request, Response } from "express";
-import healthRouter from "./routes/health";
+import express, { Request, Response } from "express";
+import { calculatePortfolioPerformance } from "./portfolio/portfolioPerformance";
 
-const app: Application = express();
-
-app.use(express.json());
+const app = express();
 
 app.get("/", (req: Request, res: Response): void => {
     res.status(200).json({ message: "Hello World" });
 });
 
-app.use("/api/v1/health", healthRouter);
+app.get("/api/v1/health", (req, res) => {
+    res.json({
+        status: "OK",
+        uptime: process.uptime(),
+        timestamp: new Date().toISOString(),
+        version: "1.0.0",
+    });
+});
 
-app.get("/api/v1/portfolio/performance", (req, res) => {
-    
+app.get("/api/v1/portfolio/performance", (req: Request, res: Response) => {
+  const { initialInvestment, currentValue } = req.query;
+  const initial = Number(initialInvestment);
+  const current = Number(currentValue);
+
+  const result = calculatePortfolioPerformance(initial, current);
+  res.json(result);
 });
 
 export default app;

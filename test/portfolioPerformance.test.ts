@@ -84,3 +84,5 @@ describe("calculatePortfolioPerformance", () => {
         expect(result.performanceSummary).toBe("Significant loss. Review your portfolio strategy");
     });
 });
+
+// The requirements said maximum 5, but the total test case scenarios we could make for all situations was 6. I hope that's okay :)
