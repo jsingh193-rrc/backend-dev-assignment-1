@@ -1,8 +1,8 @@
 import { Router, Request, Response } from "express";
 
-const router: Router = Router();
+const healthRouter: Router = Router();
 
-router.get("/", (req: Request, res: Response): void => {
+healthRouter.get("/api/v1/health", (req: Request, res: Response): void => {
     res.status(200).json({
         status: "OK",
         uptime: process.uptime(),
@@ -11,4 +11,4 @@ router.get("/", (req: Request, res: Response): void => {
     });
 });
 
-export default router;
+export default healthRouter;
