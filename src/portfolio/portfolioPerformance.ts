@@ -4,6 +4,7 @@ export interface PortfolioPerformanceResult {
     profitOrLoss: number;
     percentageChange: number;
     performanceSummary: string;
+    performanceRating: number;
 }
 
 export function calculatePortfolioPerformance( initialInvestment: number, currentValue: number): PortfolioPerformanceResult {
@@ -28,6 +29,22 @@ export function calculatePortfolioPerformance( initialInvestment: number, curren
             }
         })()
     );
+    const performanceRating: number = (
+        (() =>{
+            switch (true) {
+                case percentageChange >= 30:
+                    return 5;
+                case percentageChange >= 10:
+                    return 4;
+                case percentageChange >= 0:
+                    return 3;
+                case percentageChange >= -10:
+                    return 2;
+                default:
+                    return 1;
+            }
+        })()
+    )
 
     return {
         initialInvestment,
@@ -35,5 +52,6 @@ export function calculatePortfolioPerformance( initialInvestment: number, curren
         profitOrLoss,
         percentageChange,
         performanceSummary,
+        performanceRating,
     };
 }
